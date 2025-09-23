@@ -1,0 +1,179 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Page font */
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: white;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: transparent;
+  padding: 15px 20px;
+  transition: background 0.3s, box-shadow 0.3s;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+}
+
+.nav-links li {
+  margin: 0 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+  transition: color 0.3s;
+}
+
+/* Hover effect */
+.nav-links a:hover {
+  color: yellow;
+}
+
+/* Navbar when scrolled */
+.navbar.scrolled {
+  background: #333;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Sections */
+section {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+}
+
+#home { background: teal; }
+#about { background: orange; }
+#services { background: purple; }
+#contact { background: darkblue; }
+/* Keep navbar fixed at top */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: transparent; /* start transparent */
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s ease;
+    z-index: 1000;
+}
+
+/* When scrolled (JS adds this class) */
+header.scrolled {
+    background: #333;
+}
+
+/* Navbar links */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+/* Hover effect on menu items */
+.nav-links a:hover {
+    color: yellow;
+}
+
+/* Push content down so it doesn’t hide under fixed navbar */
+main {
+    margin-top: 100px;
+}
+/* Section styling */
+section {
+    height: 100vh; /* full screen height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: white;
+}
+
+/* Different background colors for each section */
+#home {
+    background: teal;
+}
+
+#about {
+    background: darkslateblue;
+}
+
+#services {
+    background: seagreen;
+}
+
+#contact {
+    background: darkred;
+}/* Hamburger button */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.nav-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 4px 0;
+    transition: 0.3s;
+}
+/* Mobile view */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        background: #333;
+        padding: 20px;
+        border-radius: 5px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+}
